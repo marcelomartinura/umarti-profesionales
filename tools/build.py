@@ -31,6 +31,8 @@ PAISES = [
     "México", "Argentina", "Colombia", "Chile", "Perú", "Uruguay", "Paraguay", "Bolivia",
     "Ecuador", "Panamá", "Costa Rica", "Guatemala", "República Dominicana", "Venezuela",
 ]
+# Ciudades que siempre aparecen en el filtro, aunque todavía no tengan fichas (lanzamiento).
+CIUDADES_FIJAS = [("Argentina", "Ciudad de Buenos Aires")]
 MODALIDADES = ["Online", "Presencial", "Online y presencial"]
 
 e = lambda s: html.escape(str(s or ""), quote=True)
@@ -126,7 +128,7 @@ def tarjeta(p):
     servicios = "".join(f"<li>{e(s)}</li>" for s in p["servicios"][:3])
     marca = '<span class="tag tag--ejemplo">Ejemplo</span>' if p["ejemplo"] else ""
     anios = f' · {e(p["anios"])} años de experiencia' if p["anios"] else ""
-    return f"""      <article class="card" data-cat="{e(p['categoria'])}" data-pais="{e(p['pais'])}" data-texto="{e(texto_busqueda)}">
+    return f"""      <article class="card" data-cat="{e(p['categoria'])}" data-pais="{e(p['pais'])}" data-ciudad="{e(p['ciudad'])}" data-texto="{e(texto_busqueda)}">
         <a href="/p/{e(p['slug'])}/" class="card__link">
           <div class="card__top">
             {avatar(p)}
@@ -151,7 +153,10 @@ def inicio(profs):
     for c in CATEGORIAS + sorted(set(cats) - set(CATEGORIAS)):
         if cats[c]:
             chips.append(f'<button type="button" class="chip" data-cat="{e(c)}">{e(c)} <span class="chip__n">{cats[c]}</span></button>')
+    paises = sorted(set(paises) | {pa for pa, _ in CIUDADES_FIJAS})
     opciones_pais = "".join(f'<option value="{e(x)}">{e(x)}</option>' for x in paises)
+    ciudades = sorted({(p["pais"], p["ciudad"]) for p in profs} | set(CIUDADES_FIJAS), key=lambda t: (t[1] != "Ciudad de Buenos Aires", t[1]))
+    opciones_ciudad = "".join(f'<option value="{e(c)}" data-pais="{e(pa)}">{e(c)}</option>' for pa, c in ciudades)
 
     if len(reales) >= MIN_PARA_CONTADORES:
         estado = f"""<dl class="stats">
@@ -188,6 +193,10 @@ def inicio(profs):
           <span class="sr-only">País</span>
           <select id="pais"><option value="">Todos los países</option>{opciones_pais}</select>
         </label>
+        <label class="search__country">
+          <span class="sr-only">Ciudad</span>
+          <select id="ciudad"><option value="">Todas las ciudades</option>{opciones_ciudad}</select>
+        </label>
       </form>
       {estado}
     </div>
@@ -205,7 +214,7 @@ def inicio(profs):
       <div class="grid" id="grid">
 {tarjetas}
       </div>
-      <p class="empty" id="vacio" hidden>No hay profesionales con esa búsqueda todavía. Prueba con otra palabra, otra especialidad u otro país.</p>
+      <p class="empty" id="vacio" hidden>No hay profesionales con esa búsqueda todavía. Prueba con otra palabra, otra especialidad, otra ciudad u otro país.</p>
     </div>
   </section>
 
@@ -318,7 +327,7 @@ def ficha(p):
 
 def sumate():
     cat = "".join(f"<option>{e(c)}</option>" for c in CATEGORIAS) + "<option>Otra</option>"
-    pais = "".join(f"<option>{e(c)}</option>" for c in PAISES) + "<option>Otro</option>"
+    pais = "".join(f"<option{' selected' if c == 'Argentina' else ''}>{e(c)}</option>" for c in PAISES) + "<option>Otro</option>"
     mod = "".join(f"<option>{e(c)}</option>" for c in MODALIDADES)
     descripcion = "Publica gratis tu ficha de profesional independiente y recibe consultas directo en tu WhatsApp o tu email."
     return head("Suma tu ficha de profesional gratis | " + MARCA, descripcion, SITE + "/sumate/") + f"""
@@ -352,7 +361,8 @@ def sumate():
             </div>
             <div class="form__row">
               <label>País<select name="pais" required>{pais}</select></label>
-              <label>Ciudad<input name="ciudad" required maxlength="60" autocomplete="address-level2"></label>
+              <label>Ciudad<input name="ciudad" required maxlength="60" autocomplete="address-level2" list="ciudades-sugeridas"></label>
+              <datalist id="ciudades-sugeridas"><option value="Ciudad de Buenos Aires"></datalist>
             </div>
             <label>Modalidad<select name="modalidad">{mod}</select></label>
           </fieldset>

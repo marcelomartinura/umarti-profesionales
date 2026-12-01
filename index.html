@@ -48,6 +48,10 @@
           <span class="sr-only">País</span>
           <select id="pais"><option value="">Todos los países</option><option value="Argentina">Argentina</option><option value="Colombia">Colombia</option><option value="México">México</option></select>
         </label>
+        <label class="search__country">
+          <span class="sr-only">Ciudad</span>
+          <select id="ciudad"><option value="">Todas las ciudades</option><option value="Ciudad de Buenos Aires" data-pais="Argentina">Ciudad de Buenos Aires</option><option value="Bogotá" data-pais="Colombia">Bogotá</option><option value="Córdoba" data-pais="Argentina">Córdoba</option><option value="Querétaro" data-pais="México">Querétaro</option></select>
+        </label>
       </form>
       <p class="launch">El directorio está en lanzamiento y estamos sumando a los primeros profesionales. <a href="/sumate/"><strong>Publicar tu ficha es gratis</strong></a>, sin comisiones.</p>
     </div>
@@ -63,7 +67,7 @@
         <p id="contador" aria-live="polite">3 profesionales</p>
       </div>
       <div class="grid" id="grid">
-      <article class="card" data-cat="Contabilidad e impuestos" data-pais="México" data-texto="Laura Méndez Contadora pública Contabilidad e impuestos Querétaro México Contabilidad mensual para pymes Declaración anual de personas físicas Alta y régimen fiscal ante el SAT Facturación electrónica (CFDI)">
+      <article class="card" data-cat="Contabilidad e impuestos" data-pais="México" data-ciudad="Querétaro" data-texto="Laura Méndez Contadora pública Contabilidad e impuestos Querétaro México Contabilidad mensual para pymes Declaración anual de personas físicas Alta y régimen fiscal ante el SAT Facturación electrónica (CFDI)">
         <a href="/p/ejemplo-contadora-queretaro/" class="card__link">
           <div class="card__top">
             <span class="avatar" aria-hidden="true">LM</span>
@@ -78,7 +82,7 @@
           <p class="card__foot"><span class="tag">Online y presencial</span><span class="card__cta">Ver ficha</span></p>
         </a>
       </article>
-      <article class="card" data-cat="Derecho" data-pais="Argentina" data-texto="Martín Ferreyra Abogado laboral Derecho Córdoba Argentina Asesoramiento laboral a empresas Despidos y liquidaciones Reclamos ante el Ministerio de Trabajo Acuerdos y conciliaciones">
+      <article class="card" data-cat="Derecho" data-pais="Argentina" data-ciudad="Córdoba" data-texto="Martín Ferreyra Abogado laboral Derecho Córdoba Argentina Asesoramiento laboral a empresas Despidos y liquidaciones Reclamos ante el Ministerio de Trabajo Acuerdos y conciliaciones">
         <a href="/p/ejemplo-abogado-cordoba/" class="card__link">
           <div class="card__top">
             <span class="avatar" aria-hidden="true">MF</span>
@@ -93,7 +97,7 @@
           <p class="card__foot"><span class="tag">Online y presencial</span><span class="card__cta">Ver ficha</span></p>
         </a>
       </article>
-      <article class="card" data-cat="Arquitectura y construcción" data-pais="Colombia" data-texto="Valentina Ríos Arquitecta Arquitectura y construcción Bogotá Colombia Remodelación de vivienda Diseño de locales comerciales Dirección de obra Planos y trámites de licencia">
+      <article class="card" data-cat="Arquitectura y construcción" data-pais="Colombia" data-ciudad="Bogotá" data-texto="Valentina Ríos Arquitecta Arquitectura y construcción Bogotá Colombia Remodelación de vivienda Diseño de locales comerciales Dirección de obra Planos y trámites de licencia">
         <a href="/p/ejemplo-arquitecta-bogota/" class="card__link">
           <div class="card__top">
             <span class="avatar" aria-hidden="true">VR</span>
@@ -109,7 +113,7 @@
         </a>
       </article>
       </div>
-      <p class="empty" id="vacio" hidden>No hay profesionales con esa búsqueda todavía. Prueba con otra palabra, otra especialidad u otro país.</p>
+      <p class="empty" id="vacio" hidden>No hay profesionales con esa búsqueda todavía. Prueba con otra palabra, otra especialidad, otra ciudad u otro país.</p>
     </div>
   </section>
 

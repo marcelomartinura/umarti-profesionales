@@ -61,8 +61,9 @@
               <label>Años de experiencia<input name="anios" type="number" min="0" max="60" inputmode="numeric"></label>
             </div>
             <div class="form__row">
-              <label>País<select name="pais" required><option>México</option><option>Argentina</option><option>Colombia</option><option>Chile</option><option>Perú</option><option>Uruguay</option><option>Paraguay</option><option>Bolivia</option><option>Ecuador</option><option>Panamá</option><option>Costa Rica</option><option>Guatemala</option><option>República Dominicana</option><option>Venezuela</option><option>Otro</option></select></label>
-              <label>Ciudad<input name="ciudad" required maxlength="60" autocomplete="address-level2"></label>
+              <label>País<select name="pais" required><option>México</option><option selected>Argentina</option><option>Colombia</option><option>Chile</option><option>Perú</option><option>Uruguay</option><option>Paraguay</option><option>Bolivia</option><option>Ecuador</option><option>Panamá</option><option>Costa Rica</option><option>Guatemala</option><option>República Dominicana</option><option>Venezuela</option><option>Otro</option></select></label>
+              <label>Ciudad<input name="ciudad" required maxlength="60" autocomplete="address-level2" list="ciudades-sugeridas"></label>
+              <datalist id="ciudades-sugeridas"><option value="Ciudad de Buenos Aires"></datalist>
             </div>
             <label>Modalidad<select name="modalidad"><option>Online</option><option>Presencial</option><option>Online y presencial</option></select></label>
           </fieldset>

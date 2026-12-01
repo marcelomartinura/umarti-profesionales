@@ -62,7 +62,7 @@ p { margin: 0 0 1em; }
 
 /* El buscador: la pieza central */
 .search {
-  display: grid; grid-template-columns: 1fr auto; max-width: 820px;
+  display: grid; grid-template-columns: 1fr auto auto; max-width: 980px;
   background: var(--white); border: 2px solid var(--ink); border-radius: 18px; overflow: hidden;
 }
 .search:focus-within { box-shadow: 0 0 0 4px rgba(23, 187, 189, .45); }
