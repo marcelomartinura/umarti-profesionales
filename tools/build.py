@@ -97,7 +97,7 @@ def head(titulo, descripcion, url, noindex=False, extra=""):
     <nav class="topbar__nav" aria-label="Secciones">
       <a href="/#directorio">Buscar</a>
       <a href="/#como-funciona">Cómo funciona</a>
-      <a href="/sumate/" class="btn btn--small">Suma tu ficha</a>
+      <a href="/sumate/" class="btn btn--small">Suma tu ficha <span class="free-tag">Gratis</span></a>
     </nav>
   </div>
 </header>
@@ -109,7 +109,7 @@ FOOTER = f"""
   <div class="wrap footer__inner">
     <p><strong>{MARCA}</strong> es un proyecto de <a href="https://umartidigital.com">Umarti Digital</a>.</p>
     <p>Los profesionales publican sus propios datos. Umarti no interviene en los acuerdos ni en los pagos entre profesionales y clientes.</p>
-    <nav aria-label="Pie de página"><a href="/">Directorio</a><a href="/sumate/">Suma tu ficha</a><a href="https://www.umartidigital.com/profesionales/">Sitio web y turnos para profesionales</a><a href="https://www.umartidigital.com/">Umarti Digital</a></nav>
+    <nav aria-label="Pie de página"><a href="/">Directorio</a><a href="/sumate/">Suma tu ficha gratis</a><a href="https://www.umartidigital.com/profesionales/">Sitio web y turnos para profesionales</a><a href="https://www.umartidigital.com/">Umarti Digital</a></nav>
   </div>
 </footer>
 """
@@ -160,7 +160,7 @@ def inicio(profs):
           <div><dt>países</dt><dd>{len({p['pais'] for p in reales})}</dd></div>
         </dl>"""
     else:
-        estado = '<p class="launch">El directorio está en lanzamiento y estamos sumando a los primeros profesionales. <a href="/sumate/">Publicar tu ficha es gratis</a>.</p>'
+        estado = '<p class="launch">El directorio está en lanzamiento y estamos sumando a los primeros profesionales. <a href="/sumate/"><strong>Publicar tu ficha es gratis</strong></a>, sin comisiones.</p>'
 
     tarjetas = "\n".join(tarjeta(p) for p in profs)
     descripcion = ("Directorio de profesionales independientes de Latinoamérica: contadores, abogados, arquitectos, "
@@ -321,13 +321,14 @@ def sumate():
     pais = "".join(f"<option>{e(c)}</option>" for c in PAISES) + "<option>Otro</option>"
     mod = "".join(f"<option>{e(c)}</option>" for c in MODALIDADES)
     descripcion = "Publica gratis tu ficha de profesional independiente y recibe consultas directo en tu WhatsApp o tu email."
-    return head("Suma tu ficha de profesional | " + MARCA, descripcion, SITE + "/sumate/") + f"""
+    return head("Suma tu ficha de profesional gratis | " + MARCA, descripcion, SITE + "/sumate/") + f"""
 <main>
   <section class="section join">
     <div class="wrap join__grid">
       <div class="join__intro">
-        <h1>Suma tu ficha al directorio</h1>
-        <p>Completa tus datos y publicamos tu ficha, con su propia página para que te encuentren en Google. Publicar tu ficha es gratis durante el lanzamiento.</p>
+        <p class="free-badge">100% gratis</p>
+        <h1>Suma tu ficha gratis al directorio</h1>
+        <p>Completa tus datos y publicamos tu ficha, con su propia página para que te encuentren en Google. Publicar tu ficha es gratis: sin costo, sin comisiones y sin tarjeta.</p>
         <ul class="ticks">
           <li>Recibes las consultas directo, sin comisiones.</li>
           <li>Revisamos cada ficha antes de publicarla.</li>
