@@ -4,6 +4,16 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
 
+# panel.umartidigital.com: la raíz muestra el panel de clientes y no se indexa
+RewriteCond %{HTTP_HOST} ^panel\.umartidigital\.com$ [NC]
+RewriteRule ^$ panel/ [L]
+RewriteCond %{HTTP_HOST} ^panel\.umartidigital\.com$ [NC]
+RewriteRule ^ - [E=PANEL_HOST:1]
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow" env=PANEL_HOST
+  Header always set X-Robots-Tag "noindex, nofollow" env=REDIRECT_PANEL_HOST
+</IfModule>
+
 # No publicar los archivos internos del repositorio
 RedirectMatch 404 ^/(\.git|data|tools)(/|$)
 RedirectMatch 404 ^/README\.md$

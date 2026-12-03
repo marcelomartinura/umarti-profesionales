@@ -424,7 +424,7 @@ def main():
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>\n" for u in urls)
         + "</urlset>\n", encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /panel/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 
     reales = sum(not p["ejemplo"] for p in profs)
     print(f"Listo: {len(profs)} fichas ({reales} reales, {len(profs) - reales} de ejemplo).")

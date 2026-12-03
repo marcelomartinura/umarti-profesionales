@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Umarti Digital Profesionales</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/panel/panel.css?v=1">
+</head>
+<body>
+<header class="top">
+  <a href="/" class="top__logo"><img src="/assets/img/umarti-profesionales-light.png" alt="Umarti Digital Profesionales" width="600" height="204"></a>
+  <div class="top__user" id="user" hidden><span id="userMail"></span><button type="button" class="link" id="salir">Salir</button></div>
+</header>
+
+<!-- Ingreso -->
+<main id="v-login" class="login" hidden>
+  <div class="login__card">
+    <h1>Tu panel</h1>
+    <p class="muted">Ingresa con el email y la contraseña que te enviamos al contratar tu sitio.</p>
+    <form id="fLogin" novalidate>
+      <label>Email<input type="email" id="lEmail" required autocomplete="email"></label>
+      <label>Contraseña<input type="password" id="lPass" required autocomplete="current-password"></label>
+      <button class="btn btn--full" type="submit">Ingresar</button>
+      <p class="msg" id="lMsg" role="alert"></p>
+    </form>
+    <p class="muted small">¿Olvidaste tu contraseña o todavía no tienes cuenta? Escríbeme por <a href="https://wa.me/524425307129" target="_blank" rel="noopener">WhatsApp</a> o a hola@umartidigital.com.</p>
+  </div>
+</main>
+
+<!-- Panel del cliente -->
+<main id="v-cliente" hidden>
+  <section class="band band--ink">
+    <div class="wrap">
+      <p class="eyebrow" id="cProfesion"></p>
+      <h1 id="cNombre">Mi sitio</h1>
+      <ol class="steps" id="cSteps"></ol>
+    </div>
+  </section>
+  <div class="wrap layout">
+    <nav class="tabs" id="cTabs" aria-label="Secciones"></nav>
+    <div class="content">
+      <section id="t-estado"></section>
+      <section id="t-sitio" hidden></section>
+      <section id="t-agenda" hidden></section>
+      <section id="t-cuenta" hidden></section>
+    </div>
+  </div>
+</main>
+
+<!-- Panel del administrador -->
+<main id="v-admin" hidden>
+  <section class="band band--ink">
+    <div class="wrap admin-head">
+      <div><p class="eyebrow">Administrador</p><h1>Clientes</h1></div>
+      <button class="btn" type="button" id="aNuevoBtn">Nuevo cliente</button>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="kpis" id="aKpis"></div>
+    <div class="filters" id="aFiltros"></div>
+    <div class="scroll"><table class="tabla" id="aTabla"><thead><tr><th>Cliente</th><th>Profesión</th><th>Plan</th><th>Estado</th><th>Ciudad</th><th>Alta</th></tr></thead><tbody></tbody></table></div>
+    <p class="muted" id="aVacio" hidden>Todavía no hay clientes. Crea el primero con "Nuevo cliente".</p>
+  </div>
+</main>
+
+<!-- Panel lateral del admin: alta y detalle -->
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer__bg" data-cerrar></div>
+  <aside class="drawer__box" role="dialog" aria-modal="true" aria-labelledby="dTitulo">
+    <button class="drawer__x" type="button" data-cerrar aria-label="Cerrar">×</button>
+    <h2 id="dTitulo"></h2>
+    <div id="dBody"></div>
+  </aside>
+</div>
+
+<p class="toast" id="toast" role="status" hidden></p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/panel/config.js?v=1"></script>
+<script src="/panel/app.js?v=1"></script>
+</body>
+</html>
