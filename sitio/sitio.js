@@ -102,6 +102,7 @@
       cajaH.innerHTML = slots.length ? slots.map(function (m) { var t = hhmm(m), no = ocup.indexOf(t) >= 0 || (esHoy && m < mAhora); return '<button type="button" class="hora" data-h="' + t + '"' + (no ? " disabled" : "") + ">" + t + "</button>"; }).join("") : '<p class="muted">Sin horarios ese día.</p>';
     }
     function actualizar() {
+      if (!f.querySelector("[data-sel]")) return;
       f.querySelector("[data-sel]").textContent = sel.fecha && sel.hora ? "Turno: " + new Date(sel.fecha + "T12:00:00").toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }) + " a las " + sel.hora + " h." : "Elige un horario.";
       f.querySelector("button").disabled = !(sel.fecha && sel.hora);
     }
